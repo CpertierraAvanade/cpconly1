@@ -1,0 +1,43 @@
+<main class="shell">
+  <section class="hero">
+    <p class="eyebrow">.NET 8 + Angular 19</p>
+    <h1>{{ title }}</h1>
+    <p class="summary">
+      Base full stack con backend ASP.NET Core Web API y frontend Angular 19 con
+      NgModules, sin signals.
+    </p>
+    <div class="actions">
+      <button type="button" (click)="loadStatus()" [disabled]="isLoading">
+        {{ isLoading ? 'Comprobando...' : 'Probar API' }}
+      </button>
+      <span class="endpoint">GET /api/health</span>
+    </div>
+  </section>
+
+  <section class="status-card" [class.error]="!!errorMessage">
+    <h2>Estado de integración</h2>
+
+    <p *ngIf="isLoading" class="muted">Consultando el backend...</p>
+
+    <div *ngIf="!isLoading && apiStatus" class="status-grid">
+      <article>
+        <span class="label">Servicio</span>
+        <strong>{{ apiStatus.service }}</strong>
+      </article>
+      <article>
+        <span class="label">Estado</span>
+        <strong>{{ apiStatus.status }}</strong>
+      </article>
+      <article>
+        <span class="label">Fecha</span>
+        <strong>{{ apiStatus.timestamp | date:'medium' }}</strong>
+      </article>
+      <article>
+        <span class="label">Runtime</span>
+        <strong>{{ apiStatus.runtime }}</strong>
+      </article>
+    </div>
+
+    <p *ngIf="!isLoading && errorMessage" class="error-message">{{ errorMessage }}</p>
+  </section>
+</main>
