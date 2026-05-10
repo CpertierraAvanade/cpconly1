@@ -1,0 +1,20 @@
+# .NET build artifacts
+backend/bin/
+backend/obj/
+
+# Angular and Node artifacts
+frontend/dist/
+frontend/.angular/
+frontend/node_modules/
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# IDE and OS files
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
