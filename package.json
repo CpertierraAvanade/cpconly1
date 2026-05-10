@@ -5,6 +5,7 @@
     "frontend"
   ],
   "scripts": {
+    "postinstall": "node -e \"const fs=require('fs');const src='node_modules/@onlyoffice';const dst='frontend/node_modules/@onlyoffice';if(fs.existsSync(src)&&!fs.existsSync(dst)){fs.cpSync(src,dst,{recursive:true});}\"",
     "start": "npm run start --workspace frontend",
     "build": "npm run build --workspace frontend",
     "test": "npm run test --workspace frontend",

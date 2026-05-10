@@ -1,20 +1,24 @@
-import { ApplicationRef, DoBootstrap, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { provideHttpClient } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
+import { DocumentEditorModule } from '@onlyoffice/document-editor-angular';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { OnlyOfficePageComponent } from './onlyoffice-page/onlyoffice-page.component';
 
 @NgModule({
+  declarations: [
+    AppComponent,
+    OnlyOfficePageComponent
+  ],
   imports: [
     BrowserModule,
-    AppRoutingModule,
-    AppComponent
+    HttpClientModule,
+    DocumentEditorModule,
+    AppRoutingModule
   ],
-  providers: [provideHttpClient()]
+  providers: [],
+  bootstrap: [AppComponent]
 })
-export class AppModule implements DoBootstrap {
-  ngDoBootstrap(appRef: ApplicationRef): void {
-    appRef.bootstrap(AppComponent);
-  }
-}
+export class AppModule { }

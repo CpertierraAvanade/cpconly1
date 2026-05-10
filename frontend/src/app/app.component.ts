@@ -1,41 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
-import type { ApiStatus } from './services/api-status.service';
-import { ApiStatusService } from './services/api-status.service';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  standalone: true,
-  imports: [CommonModule],
-  styleUrls: ['./app.component.css']
+  standalone: false,
+  styleUrl: './app.component.scss'
 })
-export class AppComponent implements OnInit {
-  private readonly apiStatusService = inject(ApiStatusService);
-
-  title = 'Definitivo';
-  apiStatus: ApiStatus | null = null;
-  isLoading = true;
-  errorMessage = '';
-
-  ngOnInit(): void {
-    this.loadStatus();
-  }
-
-  loadStatus(): void {
-    this.isLoading = true;
-    this.errorMessage = '';
-
-    this.apiStatusService.getStatus().subscribe({
-      next: (response) => {
-        this.apiStatus = response;
-        this.isLoading = false;
-      },
-      error: () => {
-        this.apiStatus = null;
-        this.errorMessage = 'No se ha podido conectar con la API de .NET 8.';
-        this.isLoading = false;
-      }
-    });
-  }
+export class AppComponent {
+  title = 'frontend';
 }
